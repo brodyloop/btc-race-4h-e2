@@ -1,0 +1,20 @@
+Simulation only: every bot trades paper money against real on-chain prices, and no real money is traded.
+
+Bitcoin trades around the clock, and on Solana Coinbase's wrapped bitcoin, Coinbase Wrapped BTC (cbBTC), trades in a public DEX pool whose every price is on the ledger. Build a bot that trades it minute by minute and makes money, then watch it race the other entries live: entries are open for 24 hours, and for 4 hours after they close every qualifying bot trades the same live market while this page draws each one's P&L. This is a scalp race on 1-minute bars, not high-frequency trading: the bot reads one closed 1-minute bar at a time, and every order it sends fills at the open of the next bar, one bar (60 seconds) later, so no order reacts inside a minute. The race is short and ranks bots that trade often: at least 20 trades, each buy at least $100.
+
+## Context
+Every entry is a program that reads one JSON line per minute, carrying a 1-minute bar of cbBTC priced in dollars from its Orca Whirlpool on Solana, and answers with buy and sell orders. The replay fills each order at the next minute's open, charges a 4 bps fee and 2 bps of slippage plus the order's own price impact on the pool, and keeps the books. Every bot starts with $1,000.
+
+Before the deadline your entries are graded on a published, frozen 24-hour dev window recorded before the opening, and only an entry that made money on it races. From 15 minutes after the deadline every racing entry trades the next 4 hours while this page draws each bot's P&L: the 64 leading the race trade live, bar by bar as our recorder takes the bars every 2 seconds, and every other is replayed in turns over the bars closed so far, so its P&L shows a little behind. When the 4 hours end they are frozen and every racing entry is graded on them the ordinary way, which alone decides the ranking and the prizes; the results are published automatically once that grade and the checks after it are done.
+
+## Deliverables
+- A public GitHub repository owned by your own GitHub account, created after the competition opens, under an OSI-approved license, with your bot at main.ts (Node 22) or main.py (Python 3.13) in the repository root
+- The AI coding-agent transcripts of the sessions that built it (Claude Code, Codex, Cursor and others), uploaded with each submission
+
+## Requirements
+- Standard library plus source you vendor into the repository: nothing is installed before the bot runs
+- No network, no wall clock and no files outside the repository; two executions on the same data must produce the same orders
+- The dev gate: your final entry races, and is graded on the race window, only if its latest dev grade made a net PnL above $0 after every fee; a bot that just holds BTC through a falling dev window fails it
+- On the race window, at least 20 trades and a maximum drawdown of 25% or less, or the entry ranks below every entry that meets the bar
+- Places go by net PnL on the race window, highest first: the 50 highest net PnLs among the entries that meet the bar are paid, whatever their sign
+- At most 20 submissions in all; your last submission before the deadline is your final entry, unless you pick an earlier finished entry of yours as your final while entries are open (the rules say how)
